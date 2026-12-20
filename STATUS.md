@@ -1,73 +1,63 @@
-# Radr Technologies - Status
+# Free Republick — Repo Status
 
-_Last updated: 2026-12-20_
+_Last updated: 2026-12-03_
 
-Company site for Radr Technologies (web apps, mobile apps, frontend, backend, payment systems and gateway integrations).
-Working address for now: **tech.artistradr.com**. radrtechnologies.com is not bought yet.
-Hosting: **cPanel**. Deploy by building locally with bash and uploading the zip in cPanel File Manager.
+## Layout
 
-## Brand palette (sampled from the logo files)
+```
+freerepublick/
+├── apps/
+│   ├── platform/     freerepublick.com (Vite 7 + vite-react-ssg)
+│   ├── dashboard/    dashboard.freerepublick.com (Vite 5)
+│   ├── royalties/    royalties app (Vite 5)
+│   └── admin/        admin console (Vite 5)
+├── packages/
+│   └── shared/       @freerepublick/shared: config, supabase client, cookie auth storage
+└── supabase/         ONE functions/ folder (54) + ONE migrations/ history (285) + config.toml
+```
 
-| Role | Hex |
-|---|---|
-| Navy (background) | #01132E |
-| Navy raised (panels) | #082543 |
-| Lime (accent, buttons) | #CFF718 |
-| Green | #2DE368 |
-| Deep green | #03A56A |
-| Text | #EAF4EE |
-| Muted text | #9DB2C8 |
+- Backend: **Supabase only** (project `republickdatabase`, ref `loibeklbjklipuxsvqnb`). Firebase config removed.
+- Live Supabase project is the source of truth. Pull before editing functions.
+- Remote: `republickdatabase-source/freerepublick` (private).
 
 ## Done
 
-- [x] LinkedIn, Facebook Page and Instagram (business) profiles set up and connected to Buffer (free plan)
-- [x] GitHub repo created and first push done (RADRstech/radrtechnologies)
-- [x] Planning docs in `docs/` (01 to 06) and first-post copy in `content/`
-- [x] Supabase project "RADR Technologies" created. Tables `enquiries` and `portfolio_projects` exist with Row Level Security on (checked 2026-12-20, both empty)
-- [x] Instagram and marketing skills added (ig-reel, ig-caption, ig-human, copywriting, offers, pricing, site-architecture, prospecting, cold-email, content-strategy)
-- [x] Brand palette confirmed from the logo files
-- [x] Hosting decided: cPanel
-- [x] Coming-soon page built, uploaded and **live at tech.artistradr.com**. Email and WhatsApp buttons tested and working (2026-12-20)
-- [x] Launch post published on 2026-12-20 on LinkedIn, Facebook and Instagram
-- [x] Posts published on 2026-12-20: "What we build" on all three channels. "Stop chasing payments" and "3 questions before you build" on Instagram and Facebook
-- [x] Instagram profile work started: name field changed to "RADR || Payment Systems & Apps", two posts pinned ("3 questions", "What we build"), first story posted. Profile score 58/100 (first pass was 37)
+- [x] Four repos merged into one (npm workspaces), history preserved
+- [x] All four apps build from the root
+- [x] Firebase config, zips and tracked junk removed
+- [x] One root `supabase/`: 54 functions and 285 migrations synced from production
+- [x] `@freerepublick/shared`: `config`, `supabase`, `cookieAuthStorage`
+- [x] Platform and dashboard use the shared Supabase client
+- [x] Dashboard login + refresh verified
+- [x] Pushed to GitHub
+- [x] `apps/admin/functions/.env` untracked (still in git history)
+- [x] Root `.env` + `.env.example`; platform, dashboard and admin read it via `envDir` (identical bundles before and after). Old per-app env files backed up in `~/env-backup`
+- [x] Paystack and Flutterwave secrets reset in Supabase
 
-## Scheduled in Buffer (9:00 am Lagos time)
+## Security (open)
 
-| Date | Channel | Post |
-|---|---|---|
-| Mon 21 Dec | LinkedIn | Stop chasing payments |
-| Tue 22 Dec | LinkedIn | 3 questions before you build |
-| Fri 25 Dec | LinkedIn, Instagram, Facebook | Christmas: Build it in 2027 |
+- The values in `PAYSTACK_SECRET` / `FLUTTERWAVE_SECRET_KEY` in the old `.env` files were the **public** keys (`pk_live_...`, `FLWPUBK-...`). The live bundle only exposed public keys. No payment secret reached the frontend.
+- **Test one real payment on each gateway** to confirm the new Supabase secrets are the secret keys.
+- A live Paystack secret was pasted into a chat and a shell command. Confirm the old key is revoked at Paystack, and remove the line from `~/.zsh_history`.
+- **`RESEND_API_KEY` is in git history** (`apps/admin/functions/.env`). Rotate it in Resend, then `npx supabase secrets set RESEND_API_KEY=...` and delete the old key.
+- `VITE_RESEND_API_KEY`, `VITE_SPOTIFY_CLIENT_SECRET`, `VITE_TURNSTILE_SECRET`: not read by any `src/` code, dropped from the root `.env`. Remove them from the hosts' env settings too.
+- `SUPABASE_SERVICE_ROLE_KEY` was in `apps/dashboard/.env` (now only in `~/env-backup`). Delete the backup once everything runs.
 
-The Christmas posts went out early by mistake on Instagram and Facebook and were deleted by hand, then rescheduled. LinkedIn rejected three posts when several were sent at once (rate limit), so those were rescheduled.
+## Open — after the incident
 
-## In progress
-
-- [ ] Instagram profile fixes (see "Next"). Current score 58/100
-- [ ] First voice-over reel ("Paid at 2am"): script written and timed. Waiting on the voice audio (AI voice clone of the owner's own voice, or a fresh recording)
-
-## Next
-
-1. **Fix the Instagram bio link.** It still reads `tech.artisradr.com` (missing the "t"). Change it to `tech.artistradr.com`. The Christmas post tells people to tap the link in bio.
-2. Replace the Instagram bio with the new text (the old one is still showing).
-3. Create Instagram highlights: "What we build", "How it works", "Contact".
-4. Make post graphics 1080x1350 (4:5) with text kept in the centre. The Instagram grid crops square images and cuts off the left side of the text.
-5. Create the admin login in Supabase (Authentication > Users), then add the owner-only policies so enquiries can be read.
-6. Stage 1 of `docs/06-implementation-plan.md`: build the full site skeleton so it works on cPanel (static files, or a Node.js app if your cPanel has that option).
-7. Schedule the next batch of posts (week of 28 Dec), one post at a time with gaps between them.
-8. Publish the first reel once the voice audio is ready.
-
-## Open decisions
-
-- Pricing and packages (not set)
-- How the full site is built for cPanel: static build or cPanel Node.js app
-- Whether the 90-day targets in the README stay as written
+1. **Royalties on the shared env and shared Supabase client.** It uses `@supabase/ssr` with its own cookie format and an empty `VITE_COOKIE_DOMAIN` (set blank on purpose for localhost dev). It has a TEMP DEBUG `console.log` in `src/lib/supabaseClient.js`. Moving it signs its users out once.
+2. **Hosting.** Move each live site to deploy from this repo (Root Directory per app). Hosting for platform, admin, royalties not recorded yet.
+3. **Admin and royalties onto the shared Supabase client.** Currently localStorage (admin) and a different cookie format (royalties). One-time sign-out.
+4. **More shared code.** 60 files in `apps/*/src` are identical copies: utils, hooks, theme, UserContext, common components, moved one group at a time.
+5. **Delete orphaned Firebase `functions/`** in `apps/platform` and `apps/admin` after confirming YouTube stats and stream-summary aggregation exist in Supabase.
+6. **Review `supabase/functions/_shared`** diff before any redeploy.
+7. **Payments:** `verify-paystack-payment` and `verify-flutterwave-payment` trust a client-declared amount. Fix server-side.
+8. **Cleanup:** `spotify-artist-search` (repo only), probe/test functions, `visualizer({ open: true })` in vite configs, stray `R` line in `apps/dashboard/.env`.
+9. **Archive the four old GitHub repos** after all deploys run from this repo.
 
 ## Rules
 
-- This repo is **public**. Never commit `.env` files, Supabase secret or service-role keys, payment keys or tokens. Check `git status` before every commit. Add files by name rather than `git add -A`.
-- Keep the skill zip files out of the repo.
-- Only the Supabase public (publishable) key ever goes in the frontend.
-- Posts go out through Buffer. Check the copy and the graphic before anything is published.
-- Never publish a batch of posts at once. LinkedIn blocks bursts. Schedule posts one per slot, and never publish a dated post (like Christmas) early.
+- Never run `supabase functions deploy` or `supabase db push` without diffing against production.
+- Keep this repo private (migrations include user data fixes).
+- Never put a secret in a `VITE_` variable: Vite ships it to every visitor.
+- Move shared code one piece at a time; rebuild all four apps after each move.
