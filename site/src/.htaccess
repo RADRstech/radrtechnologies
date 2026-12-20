@@ -1,0 +1,16 @@
+# Radr Technologies - cPanel / Apache settings
+DirectoryIndex index.html
+
+# Turn this on once AutoSSL shows a valid certificate for tech.artistradr.com
+# (remove the leading # on the three lines below)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType text/html "access plus 5 minutes"
+</IfModule>

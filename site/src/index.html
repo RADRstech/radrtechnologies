@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radr Technologies | Web apps, mobile apps and payment systems</title>
+<meta name="description" content="Radr Technologies builds websites, web apps, mobile apps, backends and payment gateway integrations. Our full site is coming soon.">
+<meta name="theme-color" content="#01132E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radr Technologies">
+<meta property="og:description" content="We build web apps, mobile apps and payment systems. Our full site is coming soon.">
+<meta property="og:image" content="https://tech.artistradr.com/og-image.jpg">
+<meta property="og:url" content="https://tech.artistradr.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#01132E;
+  --navy-raised:#082543;
+  --line:#173558;
+  --lime:#CFF718;
+  --green:#2DE368;
+  --green-deep:#03A56A;
+  --text:#EAF4EE;
+  --muted:#9DB2C8;
+  --display:"Michroma","Eurostile","Bank Gothic","Segoe UI",Arial,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;background:var(--navy)}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--navy);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.page{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px)}
+.mark{position:absolute;top:50%;right:-8vw;width:min(62vw,760px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.mark img{display:block;width:100%;height:auto}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:620px;padding:56px 0}
+.name{font-family:var(--display);font-size:.8rem;letter-spacing:.18em;color:var(--lime);margin:0 0 28px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,3.3vw,2.4rem);line-height:1.28;margin:0 0 20px;letter-spacing:.005em}
+.lede{color:var(--muted);margin:0 0 32px;max-width:46ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 48px}
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid var(--green);color:var(--text);transition:background-color .15s,color .15s,border-color .15s}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+.btn:hover{border-color:var(--lime)}
+.btn.primary:hover{background:var(--green);border-color:var(--green)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.build-title{margin:0 0 10px;font-weight:700;color:var(--text);font-size:1rem}
+.build{list-style:none;margin:0;padding:0;max-width:440px}
+.build li{padding:11px 0;border-top:1px solid var(--line);color:var(--muted)}
+.build li:last-child{border-bottom:1px solid var(--line)}
+footer{position:relative;z-index:1;color:var(--muted);font-size:.875rem}
+@media (max-width:820px){
+  .mark{position:relative;top:auto;right:auto;transform:none;width:78%;max-width:380px;margin:0 0 0 -6%}
+  main{padding:8px 0 40px;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="mark" aria-hidden="true"><img src="/assets/mark.webp" width="800" height="800" alt=""></div>
+  <main>
+    <p class="name">RADR TECHNOLOGIES</p>
+    <h1>We build the apps and payment systems your business runs on.</h1>
+    <p class="lede">Our full site is on its way. Until then, tell us what you need built and we will reply with next steps.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:{{CONTACT_EMAIL}}?subject=Project%20enquiry">Email us</a>
+      <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20need%20help%20with%20a%20project" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <p class="build-title">What we build</p>
+    <ul class="build">
+      <li>Websites and web apps</li>
+      <li>Mobile apps</li>
+      <li>Frontend and backend development</li>
+      <li>Payment systems and gateway integrations</li>
+    </ul>
+  </main>
+  <footer>&copy; 2026 Radr Technologies</footer>
+</div>
+</body>
+</html>
