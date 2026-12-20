@@ -33,11 +33,11 @@ Hosting: **cPanel**. Deploy by building locally with bash and uploading the zip 
 - [x] Instagram and marketing skills added (ig-reel, ig-caption, ig-human, copywriting, offers, pricing, site-architecture, prospecting, cold-email, content-strategy)
 - [x] Brand palette confirmed from the logo files (table above)
 - [x] Hosting decided: cPanel
-- [x] Coming-soon page built in `site/` (logo, palette, email and WhatsApp buttons, what-we-build list). Built and checked on desktop and phone widths, **not uploaded yet**
+- [x] Coming-soon page built in `site/` (logo, palette, email and WhatsApp buttons, what-we-build list). Built and checked on desktop and phone widths, **live at tech.artistradr.com**
 
 ## In progress
 
-- [ ] Upload the coming-soon page to tech.artistradr.com (see "Deploy" below)
+- [x] Coming-soon page uploaded and live (2026-12-20)
 - [ ] Instagram profile rebuild (name field, bio, link, highlights, pinned posts)
 - [ ] First voice-over reel ("Paid at 2am"): script written and timed. Waiting on the voice audio (AI voice clone of the owner's own voice, or a fresh recording)
 
