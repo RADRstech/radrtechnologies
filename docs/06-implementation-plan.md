@@ -6,7 +6,7 @@ Five stages. Each ends with something you can test yourself.
 
 | Stage | What gets built | You sign off when | Status |
 |---|---|---|---|
-| 1. Foundations | GitHub repo, Supabase project, schema and security rules from doc 5, project skeleton deployed to tech.artistradr.com | The empty site loads on the subdomain and the database accepts a test enquiry | **In progress.** Repo done. Supabase project and both tables done with security on. Hosting chosen (cPanel). Coming-soon page built, waiting for upload. Admin login, owner policies and the full site skeleton still to do |
+| 1. Foundations | GitHub repo, Supabase project, schema and security rules from doc 5, project skeleton deployed to tech.artistradr.com | The empty site loads on the subdomain and the database accepts a test enquiry | **In progress.** Repo done. Supabase project and both tables done with security on. Hosting chosen (cPanel). Coming-soon page live on tech.artistradr.com with working email and WhatsApp buttons. Admin login, owner policies and the full site skeleton still to do |
 | 2. Enquiry flow (riskiest first) | Enquiry form, saving to Supabase, owner email alert, thank-you page, error handling | You submit 3 test enquiries, including a bad one, and each behaves as doc 3 says | Not started |
 | 3. Public pages | Home, Services, About and contact, in the brand design | You read every page on your phone and agree with every word | Not started |
 | 4. Portfolio and admin | Admin login, enquiry list, portfolio manager, 2 case studies | You log in, change an enquiry status, publish a project | Not started |
@@ -19,14 +19,13 @@ The enquiry form is the part that makes money and the part that can silently fai
 The site is hosted on cPanel. The full site must be built as static files, or as a Node.js app if your cPanel offers that. Decide this before Stage 1 is signed off.
 
 ## Alongside the build: social posting
-Posts run 5 a week through Buffer at 9:00 am Lagos time. The launch post is out and four more are scheduled for 21 to 25 Dec. Every post links to tech.artistradr.com, so the coming-soon page must be uploaded before 21 Dec, 9:00 am.
+Posts run through Buffer at 9:00 am Lagos time, one post per slot. The launch post, "What we build", "Stop chasing payments" and "3 questions" are out. Five posts are scheduled: two on LinkedIn (21 and 22 Dec) and the Christmas post on all three channels (25 Dec). Instagram profile score is 58/100 and the fixes are listed in STATUS.md. Next batch to schedule: week of 28 Dec.
 
 ## What you need to provide
-- Public contact email and WhatsApp number (needed for the coming-soon build)
 - Service descriptions in your words
 - 2 portfolio items (real or demo builds)
 - Pricing and packages
-- Final logo files (the three logo files are in hand; brand hex codes are confirmed in STATUS.md)
+- Voice audio for the first reel
 
 ## Before building starts: checklist
 - [ ] Feature list read and agreed
