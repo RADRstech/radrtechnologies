@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds the Radr coming-soon page into site/dist and site/radr-coming-soon.zip
+# Builds the Radr site (coming-soon page and pricing page) into site/dist and site/radr-coming-soon.zip
 # Usage:
 #   export CONTACT_EMAIL="hello@yourdomain.com"
 #   export WHATSAPP_NUMBER="2348012345678"   # digits only, with country code, no + or spaces
 #   bash site/build.sh
-# Nothing secret is used here. Both values end up in the public page on purpose.
+# Nothing secret is used here. Both values end up in the public pages on purpose.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -20,12 +20,14 @@ rm -rf dist radr-coming-soon.zip
 mkdir dist
 cp -a src/. dist/
 
-sed -i.bak "s|{{CONTACT_EMAIL}}|${CONTACT_EMAIL}|g; s|{{WHATSAPP_NUMBER}}|${WHATSAPP_NUMBER}|g" dist/index.html
-rm -f dist/index.html.bak
-
-if grep -q '{{' dist/index.html; then
-  echo "Unfilled placeholder left in dist/index.html"; exit 1
-fi
+# Fill the placeholders in every page (index.html, pricing.html and any page added later)
+for page in dist/*.html; do
+  sed -i.bak "s|{{CONTACT_EMAIL}}|${CONTACT_EMAIL}|g; s|{{WHATSAPP_NUMBER}}|${WHATSAPP_NUMBER}|g" "$page"
+  rm -f "$page.bak"
+  if grep -q '{{' "$page"; then
+    echo "Unfilled placeholder left in $page"; exit 1
+  fi
+done
 
 if command -v zip >/dev/null 2>&1; then
   (cd dist && zip -qr ../radr-coming-soon.zip .)
