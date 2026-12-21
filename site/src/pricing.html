@@ -19,80 +19,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#01132E;
-  --navy-raised:#082543;
-  --line:#173558;
-  --lime:#CFF718;
-  --green:#2DE368;
-  --text:#EAF4EE;
-  --muted:#9DB2C8;
-  --display:"Michroma","Eurostile","Bank Gothic","Segoe UI",Arial,sans-serif;
-  --body:"Manrope","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;background:var(--navy)}
-body{margin:0;background:var(--navy);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,48px)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 clamp(40px,8vw,88px)}
-.name{font-family:var(--display);font-size:.8rem;letter-spacing:.18em;color:var(--lime);text-decoration:none}
-.back{color:var(--muted);font-size:.9375rem}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,3.6vw,2.5rem);line-height:1.28;margin:0 0 20px;max-width:20ch}
-.lede{color:var(--muted);margin:0 0 clamp(48px,8vw,80px);max-width:52ch}
-h2{font-size:1.25rem;font-weight:700;margin:0 0 6px}
-.section-note{color:var(--muted);margin:0 0 20px;max-width:60ch}
-section{margin:0 0 clamp(48px,8vw,80px)}
-.item{display:grid;grid-template-columns:1fr auto;column-gap:32px;padding:28px 0;border-top:1px solid var(--line)}
-.item:last-child{border-bottom:1px solid var(--line)}
-.item h3{font-size:1.0625rem;font-weight:700;margin:0 0 4px}
-.item .for{color:var(--muted);margin:0 0 14px;max-width:52ch}
-.item ul{margin:0 0 16px;padding:0 0 0 1.1em;max-width:52ch}
-.item li{margin:0 0 4px}
-.item li::marker{color:var(--green)}
-.price{grid-column:2;grid-row:1 / span 2;text-align:right;font-family:var(--display);font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--lime);margin:0;white-space:nowrap;line-height:1.3}
-.price small{display:block;margin-top:6px;font-family:var(--body);font-size:.875rem;color:var(--muted)}
-.ask{grid-column:1;justify-self:start;color:var(--lime);font-weight:700;text-underline-offset:4px}
-.ask:hover{color:var(--green)}
-.rules{list-style:none;margin:0;padding:0;max-width:62ch}
-.rules li{padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
-.rules li:last-child{border-bottom:1px solid var(--line)}
-.rules strong{color:var(--text)}
-.cta p{color:var(--muted);margin:0 0 24px;max-width:50ch}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:14px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid var(--green);color:var(--text);transition:background-color .15s,border-color .15s}
-.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--navy)}
-.btn:hover{border-color:var(--lime)}
-.btn.primary:hover{background:var(--green);border-color:var(--green)}
-footer{color:var(--muted);font-size:.875rem;padding-top:8px}
-@media (max-width:640px){
-  .item{grid-template-columns:1fr}
-  .price{grid-column:1;grid-row:auto;text-align:left;margin:0 0 14px;order:-1}
-  .price small{display:inline;margin:0 0 0 8px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="name" href="/">RADR TECHNOLOGIES</a>
-    <a class="back" href="/">Back to home</a>
-  </header>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">RADR TECHNOLOGIES</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a class="btn btn-primary btn-sm" href="mailto:{{CONTACT_EMAIL}}?subject=Pricing%20question">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
+<main>
+  <div class="container page-title">
     <h1>Clear prices for small businesses.</h1>
     <p class="lede">Every package has a fixed scope and a fixed price in naira. You pay in three parts, and you hear back from a person, not a bot.</p>
+  </div>
 
-    <section aria-labelledby="websites">
-      <h2 id="websites">Websites</h2>
-      <p class="section-note">For businesses that need customers to find them and reach them.</p>
-
-      <article class="item">
-        <div>
+  <section class="section" aria-labelledby="websites">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="websites">Websites</h2>
+        <p>For businesses that need customers to find them and reach them.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card plan">
           <h3>Starter Page</h3>
+          <p class="price">₦125,000</p>
           <p class="for">One page that shows what you sell and how to reach you.</p>
           <ul>
             <li>Works well on phones: services, photos and location</li>
@@ -100,14 +55,12 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
             <li>Your .com domain and hosting included for the first year</li>
             <li>Ready in about 1 week</li>
           </ul>
-        </div>
-        <p class="price">₦125,000</p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20the%20Starter%20Page" rel="noopener">Ask about the Starter Page</a>
-      </article>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20the%20Starter%20Page" rel="noopener">Ask about the Starter Page</a>
+        </article>
 
-      <article class="item">
-        <div>
+        <article class="card plan">
           <h3>Business Site</h3>
+          <p class="price">₦220,000</p>
           <p class="for">A full website for a growing small business.</p>
           <ul>
             <li>Up to 5 pages</li>
@@ -116,19 +69,22 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
             <li>2 rounds of changes</li>
             <li>Ready in about 2 weeks</li>
           </ul>
-        </div>
-        <p class="price">₦220,000</p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20the%20Business%20Site" rel="noopener">Ask about the Business Site</a>
-      </article>
-    </section>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20the%20Business%20Site" rel="noopener">Ask about the Business Site</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section aria-labelledby="payments">
-      <h2 id="payments">Online payments</h2>
-      <p class="section-note">Let customers pay you without you chasing bank alerts.</p>
-
-      <article class="item">
-        <div>
+  <section class="section" aria-labelledby="payments">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="payments">Online payments</h2>
+        <p>Let customers pay you without you chasing bank alerts.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card plan">
           <h3>Get Paid Lite</h3>
+          <p class="price">₦250,000</p>
           <p class="for">A payment link or checkout that confirms payments for you.</p>
           <ul>
             <li>Checkout through Paystack or Flutterwave</li>
@@ -138,14 +94,12 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
             <li>A stronger hosting plan, quoted at cost before we start</li>
             <li>Ready in about 2 to 3 weeks</li>
           </ul>
-        </div>
-        <p class="price">₦250,000</p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Get%20Paid%20Lite" rel="noopener">Ask about Get Paid Lite</a>
-      </article>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Get%20Paid%20Lite" rel="noopener">Ask about Get Paid Lite</a>
+        </article>
 
-      <article class="item">
-        <div>
+        <article class="card plan">
           <h3>Get Paid Full</h3>
+          <p class="price">₦400,000</p>
           <p class="for">Payments, plus one screen that shows who has paid.</p>
           <ul>
             <li>Everything in Get Paid Lite</li>
@@ -153,19 +107,22 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
             <li>An admin screen: who paid, when and how much</li>
             <li>Ready in about 3 to 4 weeks</li>
           </ul>
-        </div>
-        <p class="price">₦400,000</p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Get%20Paid%20Full" rel="noopener">Ask about Get Paid Full</a>
-      </article>
-    </section>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Get%20Paid%20Full" rel="noopener">Ask about Get Paid Full</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section aria-labelledby="apps">
-      <h2 id="apps">Apps</h2>
-      <p class="section-note">For something built around how your business works.</p>
-
-      <article class="item">
-        <div>
+  <section class="section" aria-labelledby="apps">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="apps">Apps</h2>
+        <p>For something built around how your business works.</p>
+      </div>
+      <article class="card plan plan-wide">
+        <div class="plan-body">
           <h3>Custom web or mobile app</h3>
+          <p class="price">from ₦800,000</p>
           <p class="for">We start by writing down exactly what the app must do.</p>
           <ul>
             <li>A ₦30,000 scoping session comes first, and it is credited to the build</li>
@@ -173,32 +130,33 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
             <li>Web app, mobile app or both</li>
           </ul>
         </div>
-        <p class="price">from ₦800,000</p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20to%20scope%20an%20app" rel="noopener">Book a scoping session</a>
+        <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20to%20scope%20an%20app" rel="noopener">Book a scoping session</a>
       </article>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="care">
-      <h2 id="care">Care plans</h2>
-      <p class="section-note">For sites that take payments or orders. We look after the site for you. Hosting and domain renewal are separate: pay Hostinger yourself, or add them to your plan below. Pay yearly and get 2 months free.</p>
-
-      <article class="item">
-        <div>
+  <section class="section" aria-labelledby="care">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="care">Care plans</h2>
+        <p>For sites that take payments or orders. We look after the site for you. Hosting and domain renewal are separate: pay your host yourself, or add them to your plan below. Pay yearly and get 2 months free.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card plan">
           <h3>Care Essential</h3>
+          <p class="price">₦25,000<small>a month</small></p>
           <p class="for">Keeps your site running, secure and backed up.</p>
           <ul>
             <li>Site checks: uptime, SSL certificate and backups</li>
             <li>Bug fixes, security and software updates</li>
             <li>Up to 1 hour of small changes each month</li>
           </ul>
-        </div>
-        <p class="price">₦25,000<small>a month</small></p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Care%20Essential" rel="noopener">Ask about Care Essential</a>
-      </article>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Care%20Essential" rel="noopener">Ask about Care Essential</a>
+        </article>
 
-      <article class="item">
-        <div>
+        <article class="card plan">
           <h3>Care Payments</h3>
+          <p class="price">₦45,000<small>a month</small></p>
           <p class="for">For sites where a missed payment costs you money.</p>
           <ul>
             <li>Everything in Care Essential</li>
@@ -206,39 +164,46 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
             <li>Your fixes come first</li>
             <li>Up to 3 hours of changes each month</li>
           </ul>
-        </div>
-        <p class="price">₦45,000<small>a month</small></p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Care%20Payments" rel="noopener">Ask about Care Payments</a>
-      </article>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20Care%20Payments" rel="noopener">Ask about Care Payments</a>
+        </article>
 
-      <article class="item">
-        <div>
-          <h3>Add hosting and domain renewal</h3>
-          <p class="for">For simple sites on Hostinger's Single plan or HostKing's Launch plan, with a .com or .com.ng domain. Sites that take payments may need a stronger plan, quoted at cost.</p>
-          <ul>
-            <li>We pay your hosting and your domain renewal</li>
-            <li>No separate Hostinger bill to remember</li>
-            <li>Your domain stays registered in your name</li>
-          </ul>
-        </div>
-        <p class="price">+₦10,000<small>a month</small></p>
-        <a class="ask" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20hosting%20and%20domain%20renewal%20in%20my%20care%20plan" rel="noopener">Ask about the hosting add-on</a>
-      </article>
-    </section>
+        <article class="card plan plan-wide span-all">
+          <div class="plan-body">
+            <h3>Add hosting and domain renewal</h3>
+            <p class="price">+₦10,000<small>a month</small></p>
+            <p class="for">For simple sites on Hostinger's Single plan or HostKing's Launch plan, with a .com or .com.ng domain. Sites that take payments may need a stronger plan, quoted at cost.</p>
+            <ul>
+              <li>We pay your hosting and your domain renewal</li>
+              <li>No separate hosting bill to remember</li>
+              <li>Your domain stays registered in your name</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20want%20hosting%20and%20domain%20renewal%20in%20my%20care%20plan" rel="noopener">Ask about the hosting add-on</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section aria-labelledby="domain-hosting">
-      <h2 id="domain-hosting">Domain and hosting</h2>
-      <p class="section-note">The Starter Page includes the first year of your domain and hosting. For other packages you buy them from Hostinger or HostKing, in your own name, at their own prices, and we add nothing on top. The prices below were checked in December 2026 and can change. Hostinger's leave out VAT.</p>
+  <section class="section" aria-labelledby="domain-hosting">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="domain-hosting">Domain and hosting</h2>
+        <p>The Starter Page includes the first year of your domain and hosting. For other packages you buy them from Hostinger or HostKing, in your own name, at their own prices, and we add nothing on top. The prices below were checked in December 2026 and can change. Hostinger's leave out VAT.</p>
+      </div>
       <ul class="rules">
         <li><strong>Domain.</strong> A .com is ₦15,900 for the first year, then ₦30,900 a year. A .com.ng is ₦30,690 for the first year, then ₦39,890 a year. With HostKing, a .com.ng domain is free for the first year on yearly hosting. The domain is registered in your name, so it is yours.</li>
         <li><strong>Hosting.</strong> Hostinger's Single plan suits a simple one-site business. It is ₦990 a month when you pay for 4 years up front (₦47,520), then ₦4,190 a month when it renews. HostKing's Launch plan is ₦39,954 for the first year, then ₦79,908 a year, with no long term to sign. Shops and payment sites need a stronger plan, and we quote it before we start.</li>
         <li><strong>Budget.</strong> For a simple site outside the Starter Page, plan for about ₦40,000 in the first year with HostKing, or about ₦63,000 up front with Hostinger (the 4-year hosting plan plus a .com domain).</li>
-        <li><strong>After the first year.</strong> Your domain renews at Hostinger's price. A care plan with the hosting add-on can pay it for you.</li>
+        <li><strong>After the first year.</strong> Your domain renews at your registrar's price. A care plan with the hosting add-on can pay it for you.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="terms">
-      <h2 id="terms">How paying works</h2>
+  <section class="section" aria-labelledby="terms">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="terms">How paying works</h2>
+      </div>
       <ul class="rules">
         <li><strong>Three parts.</strong> You pay when we start, when you approve the draft, and before we go live.</li>
         <li><strong>14 days.</strong> A quote stays valid for 14 days.</li>
@@ -246,19 +211,30 @@ footer{color:var(--muted);font-size:.875rem;padding-top:8px}
         <li><strong>Yours when paid.</strong> You get your code and logins after the final payment.</li>
         <li><strong>Gateway fees.</strong> Paystack and Flutterwave charge their own fees. Those go to them, not to us.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="cta" aria-labelledby="talk">
-      <h2 id="talk">Not sure which one fits?</h2>
-      <p>Tell us what you sell and how customers pay you today. We will point you to the right package.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:{{CONTACT_EMAIL}}?subject=Pricing%20question">Email us</a>
-        <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20have%20a%20question%20about%20pricing" rel="noopener">Chat on WhatsApp</a>
+  <section class="section" aria-labelledby="talk">
+    <div class="container">
+      <div class="card cta-band">
+        <div>
+          <h2 id="talk">Not sure which one fits?</h2>
+          <p>Tell us what you sell and how customers pay you today. We will point you to the right package.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:{{CONTACT_EMAIL}}?subject=Pricing%20question">Email us</a>
+          <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi%20Radr%2C%20I%20have%20a%20question%20about%20pricing" rel="noopener">Chat on WhatsApp</a>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer>&copy; 2026 Radr Technologies</footer>
-</div>
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 Radr Technologies</span>
+    <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
+  </div>
+</footer>
 </body>
 </html>
