@@ -1,63 +1,69 @@
-# Free Republick — Repo Status
+# Radr Technologies: Repo Status
 
-_Last updated: 2026-12-03_
+_Last updated: 2026-12-21_
+
+Radr Technologies builds web apps, mobile apps and payment systems. This repo holds the company site. It is separate from Free Republick.
 
 ## Layout
 
 ```
-freerepublick/
-├── apps/
-│   ├── platform/     freerepublick.com (Vite 7 + vite-react-ssg)
-│   ├── dashboard/    dashboard.freerepublick.com (Vite 5)
-│   ├── royalties/    royalties app (Vite 5)
-│   └── admin/        admin console (Vite 5)
-├── packages/
-│   └── shared/       @freerepublick/shared: config, supabase client, cookie auth storage
-└── supabase/         ONE functions/ folder (54) + ONE migrations/ history (285) + config.toml
+radrtechnologies/
+└── site/
+    ├── build.sh        fills email and WhatsApp placeholders, builds site/dist and the cPanel zip
+    └── src/
+        ├── index.html    home page
+        ├── pricing.html  pricing page
+        ├── styles.css    shared design system (tokens, spacing scale, components)
+        └── assets/       logo mark and images
 ```
 
-- Backend: **Supabase only** (project `republickdatabase`, ref `loibeklbjklipuxsvqnb`). Firebase config removed.
-- Live Supabase project is the source of truth. Pull before editing functions.
-- Remote: `republickdatabase-source/freerepublick` (private).
+- Live address for now: tech.artistradr.com. Plan to buy radrtechnologies.com later.
+- Plain HTML and CSS. No npm or package.json needed.
+
+## Build and test
+
+```bash
+cd ~/radrtechnologies
+export CONTACT_EMAIL="your@email.com"
+export WHATSAPP_NUMBER="234XXXXXXXXXX"   # digits only, with country code
+bash site/build.sh
+python3 -m http.server 8081 --directory site/dist
+```
+
+Open http://localhost:8081/ and http://localhost:8081/pricing.html. Upload `site/radr-coming-soon.zip` to cPanel (File Manager, the document root for tech.artistradr.com, upload and extract).
 
 ## Done
 
-- [x] Four repos merged into one (npm workspaces), history preserved
-- [x] All four apps build from the root
-- [x] Firebase config, zips and tracked junk removed
-- [x] One root `supabase/`: 54 functions and 285 migrations synced from production
-- [x] `@freerepublick/shared`: `config`, `supabase`, `cookieAuthStorage`
-- [x] Platform and dashboard use the shared Supabase client
-- [x] Dashboard login + refresh verified
-- [x] Pushed to GitHub
-- [x] `apps/admin/functions/.env` untracked (still in git history)
-- [x] Root `.env` + `.env.example`; platform, dashboard and admin read it via `envDir` (identical bundles before and after). Old per-app env files backed up in `~/env-backup`
-- [x] Paystack and Flutterwave secrets reset in Supabase
+- [x] Home page and pricing page on one shared design system (`styles.css`)
+- [x] Wide desktop layout with 3 cards across; stacks to 2 on tablet and 1 on phone
+- [x] Pricing page with prices in naira
+- [x] Build script fills placeholders in every page
 
-## Security (open)
+## Current prices (naira)
 
-- The values in `PAYSTACK_SECRET` / `FLUTTERWAVE_SECRET_KEY` in the old `.env` files were the **public** keys (`pk_live_...`, `FLWPUBK-...`). The live bundle only exposed public keys. No payment secret reached the frontend.
-- **Test one real payment on each gateway** to confirm the new Supabase secrets are the secret keys.
-- A live Paystack secret was pasted into a chat and a shell command. Confirm the old key is revoked at Paystack, and remove the line from `~/.zsh_history`.
-- **`RESEND_API_KEY` is in git history** (`apps/admin/functions/.env`). Rotate it in Resend, then `npx supabase secrets set RESEND_API_KEY=...` and delete the old key.
-- `VITE_RESEND_API_KEY`, `VITE_SPOTIFY_CLIENT_SECRET`, `VITE_TURNSTILE_SECRET`: not read by any `src/` code, dropped from the root `.env`. Remove them from the hosts' env settings too.
-- `SUPABASE_SERVICE_ROLE_KEY` was in `apps/dashboard/.env` (now only in `~/env-backup`). Delete the backup once everything runs.
+| Package | Price |
+|---|---|
+| Starter Page (up to 5 pages, .com domain and hosting for the first year) | 125,000 |
+| Business Site + Payments (up to 10 pages, Paystack or Flutterwave checkout) | 250,000 |
+| Get Paid Full (adds order records and an admin screen) | 400,000 |
+| Custom web or mobile app | from 800,000, after a 30,000 scoping session credited to the build |
+| Care Essential | 25,000 a month |
+| Care Payments | 45,000 a month |
 
-## Open — after the incident
+Domain and hosting for packages other than the Starter Page are bought by the client from Hostinger or HostKing, in their own name, at cost. The hosting and domain renewal add-on is removed for now.
 
-1. **Royalties on the shared env and shared Supabase client.** It uses `@supabase/ssr` with its own cookie format and an empty `VITE_COOKIE_DOMAIN` (set blank on purpose for localhost dev). It has a TEMP DEBUG `console.log` in `src/lib/supabaseClient.js`. Moving it signs its users out once.
-2. **Hosting.** Move each live site to deploy from this repo (Root Directory per app). Hosting for platform, admin, royalties not recorded yet.
-3. **Admin and royalties onto the shared Supabase client.** Currently localStorage (admin) and a different cookie format (royalties). One-time sign-out.
-4. **More shared code.** 60 files in `apps/*/src` are identical copies: utils, hooks, theme, UserContext, common components, moved one group at a time.
-5. **Delete orphaned Firebase `functions/`** in `apps/platform` and `apps/admin` after confirming YouTube stats and stream-summary aggregation exist in Supabase.
-6. **Review `supabase/functions/_shared`** diff before any redeploy.
-7. **Payments:** `verify-paystack-payment` and `verify-flutterwave-payment` trust a client-declared amount. Fix server-side.
-8. **Cleanup:** `spotify-artist-search` (repo only), probe/test functions, `visualizer({ open: true })` in vite configs, stray `R` line in `apps/dashboard/.env`.
-9. **Archive the four old GitHub repos** after all deploys run from this repo.
+## Open
+
+1. Upload the latest build to cPanel and check tech.artistradr.com/pricing.html on a phone.
+2. Confirm the email address used in the build is an inbox that is read.
+3. Design feedback from the owner is pending.
+4. Write the "BUILD" DM reply with the final prices for the "Paid at 2am" reel.
+5. Buy radrtechnologies.com.
+6. Set up Supabase for Radr and write the planning documents.
+7. Decide whether the repo should commit under a Radr identity instead of a personal one.
 
 ## Rules
 
-- Never run `supabase functions deploy` or `supabase db push` without diffing against production.
-- Keep this repo private (migrations include user data fixes).
-- Never put a secret in a `VITE_` variable: Vite ships it to every visitor.
-- Move shared code one piece at a time; rebuild all four apps after each move.
+- Keep prices on the pricing page in step with what has been quoted to clients.
+- Only promise on the page what can be delivered (timelines, care-plan duties).
+- Never put a secret in the site files. The email and WhatsApp number are public on purpose.
